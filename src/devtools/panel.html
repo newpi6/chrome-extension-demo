@@ -1,0 +1,46 @@
+<!-- src/devtools/panel.html - DevTools 自定义面板页面 -->
+<!-- 这个页面在 DevTools 的 "极简扩展" 标签页中显示 -->
+<!DOCTYPE html>                                                         <!-- 声明 HTML5 文档类型 -->
+<html lang="zh-CN">                                                     <!-- HTML 根元素，简体中文 -->
+<head>                                                                  <!-- 头部区域 -->
+  <meta charset="UTF-8">                                                <!-- UTF-8 字符编码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 视口设置 -->
+  <title>极简扩展面板</title>                                            <!-- 面板标题 -->
+  <script src="https://cdn.tailwindcss.com"></script>                   <!-- 引入 Tailwind CDN -->
+</head>                                                                 <!-- 头部结束 -->
+<body class="bg-gray-50 p-4 text-sm">                                   <!-- body：浅灰背景、4 单位内边距、小号文字 -->
+
+  <!-- 状态区域 -->
+  <div class="mb-4 p-3 bg-white rounded-md border border-gray-200">     <!-- 白色卡片容器，圆角，浅灰边框 -->
+    <div class="flex items-center justify-between">                      <!-- 两端对齐的 Flexbox 布局 -->
+      <span class="font-medium text-gray-700">DOM 修改引擎</span>        <!-- 标签文字：DOM 修改引擎 -->
+      <span id="engine-status" class="px-2 py-1 text-xs rounded-full bg-gray-200 text-gray-500">
+        <!-- 状态指示器：小圆角标签，初始灰色（加载中） -->
+        加载中...
+      </span>
+    </div>
+  </div>
+
+  <!-- 元素信息区域 -->
+  <div class="mb-4 p-3 bg-white rounded-md border border-gray-200">     <!-- 白色卡片容器 -->
+    <h3 class="font-medium text-gray-700 mb-2">元素信息</h3>            <!-- 区域标题 -->
+    <div id="element-info" class="text-xs text-gray-500 font-mono bg-gray-50 p-2 rounded">
+      <!-- 元素信息展示区：等宽字体、浅灰背景、小号文字 -->
+      Hover 页面元素查看信息
+    </div>
+  </div>
+
+  <!-- 日志区域 -->
+  <div class="p-3 bg-white rounded-md border border-gray-200">          <!-- 白色卡片容器 -->
+    <h3 class="font-medium text-gray-700 mb-2">实时日志</h3>            <!-- 区域标题 -->
+    <div id="log-container" class="text-xs font-mono bg-gray-50 p-2 rounded h-40 overflow-y-auto">
+      <!-- 日志容器：等宽字体、浅灰背景、固定高度 40 单位、垂直滚动 -->
+      <div class="text-gray-400">等待连接...</div>                       <!-- 初始提示信息 -->
+    </div>
+  </div>
+
+  <!-- 引入面板逻辑脚本 -->
+  <script src="./panel.js" type="module"></script>                      <!-- 加载面板逻辑脚本 -->
+
+</body>                                                                 <!-- body 结束 -->
+</html>                                                                 <!-- HTML 结束 -->

@@ -1,0 +1,76 @@
+<!-- src/sidepanel/sidepanel.html - Chrome 官方 SidePanel 页面 -->
+<!-- 这个页面在 Chrome 的官方侧边栏中显示（浏览器右侧独立面板） -->
+<!DOCTYPE html>                                                         <!-- 声明 HTML5 文档类型 -->
+<html lang="zh-CN">                                                     <!-- HTML 根元素，简体中文 -->
+<head>                                                                  <!-- 头部区域 -->
+  <meta charset="UTF-8">                                                <!-- UTF-8 字符编码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 视口设置 -->
+  <title>极简扩展 - SidePanel</title>                                    <!-- 面板标题 -->
+  <script src="https://cdn.tailwindcss.com"></script>                   <!-- 引入 Tailwind CDN -->
+  <style>                                                               /* 内嵌样式 */
+    body {                                                              /* body 样式 */
+      width: 100%;                                                      /* 宽度占满 SidePanel 容器 */
+      margin: 0;                                                        /* 清除默认外边距 */
+      padding: 16px;                                                    /* 内边距 16 像素 */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* 系统默认字体 */
+    }
+  </style>                                                              /* 样式结束 */
+</head>                                                                 <!-- 头部结束 -->
+<body class="bg-gray-50">                                               <!-- body：浅灰背景 -->
+
+  <!-- 标题区域 -->
+  <h1 class="text-lg font-bold text-indigo-600 mb-4">极简扩展</h1>      <!-- 标题：大号、粗体、靛蓝色、下外边距 4 -->
+
+  <!-- 全局状态卡片 -->
+  <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">     <!-- 白色卡片：圆角、边框、下外边距 4 -->
+    <h2 class="text-sm font-medium text-gray-700 mb-3">全局状态</h2>     <!-- 卡片标题 -->
+
+    <!-- DOM 修改状态行 -->
+    <div class="flex items-center justify-between py-1">                <!-- 两端对齐行 -->
+      <span class="text-sm text-gray-600">DOM 修改</span>               <!-- 标签文字 -->
+      <span id="dom-status" class="px-2 py-0.5 text-xs rounded-full bg-gray-200 text-gray-500">
+        <!-- 状态标签：初始灰色 -->
+        加载中...
+      </span>
+    </div>
+
+    <!-- 注入式 Sidebar 状态行 -->
+    <div class="flex items-center justify-between py-1">                <!-- 两端对齐行 -->
+      <span class="text-sm text-gray-600">页面侧边栏</span>             <!-- 标签文字 -->
+      <span id="sidebar-status" class="px-2 py-0.5 text-xs rounded-full bg-gray-200 text-gray-500">
+        <!-- 状态标签：初始灰色 -->
+        加载中...
+      </span>
+    </div>
+  </div>
+
+  <!-- 操作按钮区域 -->
+  <div class="space-y-2">                                               <!-- 按钮容器：子元素间距 2 单位 -->
+    <button id="sp-highlight" class="w-full py-2 px-3 text-sm text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition-colors">
+      <!-- 全宽靛蓝按钮 -->
+      高亮页面标题 (h1)
+    </button>
+    <button id="sp-insert" class="w-full py-2 px-3 text-sm text-indigo-600 border border-indigo-600 rounded-md hover:bg-indigo-50 transition-colors">
+      <!-- 全宽靛蓝边框按钮 -->
+      插入欢迎信息
+    </button>
+    <button id="sp-style" class="w-full py-2 px-3 text-sm text-indigo-600 border border-indigo-600 rounded-md hover:bg-indigo-50 transition-colors">
+      <!-- 全宽靛蓝边框按钮 -->
+      修改页面背景色
+    </button>
+    <button id="sp-toggle-sidebar" class="w-full py-2 px-3 text-sm text-indigo-600 border border-indigo-600 rounded-md hover:bg-indigo-50 transition-colors">
+      <!-- 全宽靛蓝边框按钮 -->
+      切换页面侧边栏
+    </button>
+  </div>
+
+  <!-- 提示信息 -->
+  <p id="sp-msg" class="mt-4 text-xs text-center text-gray-400">就绪</p>
+  <!-- 底部状态提示 -->
+
+  <!-- 引入 SidePanel 逻辑脚本 -->
+  <script src="./sidepanel.js" type="module"></script>                  <!-- 加载脚本 -->
+
+</body>                                                                 <!-- body 结束 -->
+</html>                                                                 <!-- HTML 结束 -->

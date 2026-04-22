@@ -1,0 +1,14 @@
+{
+  "name": "chrome-extension-minimal",
+  "version": "1.0.0",
+  "description": "极简 Chrome 扩展，包含 Popup、DevTools Panel、Sidebar、DOM 修改",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-all.cjs",
+    "dev": "node build-all.cjs && vite build --watch"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
